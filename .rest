@@ -1,0 +1,40 @@
+### Remove all users
+POST http://localhost:8080/admin/reset
+
+### Add a user
+# @name createUser
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+    "email": "saul@betercall.com"
+}
+
+### Add a chirp
+# @name createChirp
+POST http://localhost:8080/api/chirps
+Content-Type: application/json
+
+{
+  "body": "If you're committed enough, you can make any story work.",
+  "user_id": "{{createUser.response.body.id}}"
+}
+
+### Add another chirp
+POST http://localhost:8080/api/chirps
+Content-Type: application/json
+
+{
+  "body": "If you're committed enough, you can not make any story work.",
+  "user_id": "{{createUser.response.body.id}}"
+}
+
+### Get all chirps
+GET http://localhost:8080/api/chirps
+
+### Get a chirp
+GET http://localhost:8080/api/chirps/{{createChirp.response.body.id}}
+
+### Get a chirp that doesn't exist (expect 404)
+GET http://localhost:8080/api/chirps/00000000-0000-0000-0000-000000000000
+
